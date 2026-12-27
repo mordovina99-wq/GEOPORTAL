@@ -1,0 +1,43 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.footer {
+  background: var(--c-dark);
+  color: $c-sand;
+  border-top: 3px solid $c-sienna;
+  padding-block: 2.5rem;
+  font-size: 0.9rem;
+
+  &__inner {
+    display: grid;
+    gap: 1.5rem;
+
+    @include mq(md) {
+      grid-template-columns: 2fr 1fr 1fr;
+      align-items: start;
+    }
+  }
+
+  &__title { margin-bottom: 0.25rem; font-family: $font-serif; font-size: 1.2rem; font-weight: 700; color: $c-paper; }
+  &__copy { margin: 0; }
+
+  &__social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__link {
+    display: inline-block;
+    padding-block: 0.35rem;
+    color: $c-paper;
+    @include focus-ring($c-ochre);
+
+    &:hover { color: $c-ochre; }
+  }
+
+  &__contacts { font-style: normal; }
+}

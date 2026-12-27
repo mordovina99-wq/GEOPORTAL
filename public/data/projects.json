@@ -1,0 +1,110 @@
+[
+  {
+    "id": "vch-well",
+    "type": "well",
+    "typeLabel": "Exploration well",
+    "title": "Exploration Well VCh-112",
+    "district": "katangsky",
+    "districtLabel": "Katangsky District",
+    "image": "well-verkhnechonsk",
+    "summary": "Step-out well on the northern flank of the Verkhnechonskoye oil and gas condensate field.",
+    "description": "The well tests the extension of the productive Vendian sandstones beyond the proven contour of the Verkhnechonskoye field. Core sampling and wireline logging are planned across the whole reservoir interval.",
+    "facts": {
+      "Field": "Verkhnechonskoye oil and gas condensate field",
+      "Target horizon": "Verkhnechonsky horizon (Vendian sandstones)",
+      "Total depth": "1,750 m",
+      "Year": "2024",
+      "Status": "Completed"
+    }
+  },
+  {
+    "id": "yar-well",
+    "type": "well",
+    "typeLabel": "Appraisal well",
+    "title": "Appraisal Well YR-45",
+    "district": "ust-kutsky",
+    "districtLabel": "Ust-Kutsky District",
+    "image": "well-yarakta",
+    "summary": "Appraisal well to refine reservoir properties of the Yaraktinskoye oil and gas condensate field.",
+    "description": "The well is designed to confirm net pay thickness and porosity in the Yaraktinsky horizon and to collect fluid samples for PVT analysis.",
+    "facts": {
+      "Field": "Yaraktinskoye oil and gas condensate field",
+      "Target horizon": "Yaraktinsky horizon (Vendian)",
+      "Total depth": "2,850 m",
+      "Year": "2025",
+      "Status": "Well testing"
+    }
+  },
+  {
+    "id": "kov-well",
+    "type": "well",
+    "typeLabel": "Exploration well",
+    "title": "Exploration Well KV-73",
+    "district": "zhigalovsky",
+    "districtLabel": "Zhigalovsky District",
+    "image": "well-kovykta",
+    "summary": "Deep exploration well in the southern part of the Kovyktinskoye gas condensate field.",
+    "description": "The well targets the Parfenovsky gas-bearing horizon and is used to tie the new seismic interpretation to borehole data in the south of the field.",
+    "facts": {
+      "Field": "Kovyktinskoye gas condensate field",
+      "Target horizon": "Parfenovsky horizon (Vendian)",
+      "Total depth": "3,350 m",
+      "Year": "2026",
+      "Status": "Drilling"
+    }
+  },
+  {
+    "id": "yar-3d",
+    "type": "seismic",
+    "typeLabel": "3D seismic survey",
+    "title": "3D Seismic Survey Yarakta North",
+    "district": "ust-kutsky",
+    "districtLabel": "Ust-Kutsky District",
+    "image": "seismic-3d-yarakta",
+    "summary": "3D survey north of the Yaraktinskoye field to map faults and sandstone pinch-outs.",
+    "description": "A full-azimuth 3D survey acquired in winter conditions to image the subsalt Vendian section and plan the next appraisal wells.",
+    "facts": {
+      "Survey area": "420 km²",
+      "Bin size": "25 × 25 m",
+      "Season": "Winter 2023",
+      "Year": "2023",
+      "Status": "Processing"
+    }
+  },
+  {
+    "id": "nepa-2d",
+    "type": "seismic",
+    "typeLabel": "2D seismic survey",
+    "title": "2D Seismic Profiling, Nepa Arch",
+    "district": "katangsky",
+    "districtLabel": "Katangsky District",
+    "image": "seismic-2d-nepa",
+    "summary": "Regional 2D lines across the Nepa Arch to find new structural traps.",
+    "description": "Two crossing regional profiles tie the Verkhnechonskoye area to unexplored blocks of the Nepa Arch, one of the main oil and gas bearing structures of the Siberian Platform.",
+    "facts": {
+      "Profile length": "640 line-km",
+      "Lines": "2 crossing regional profiles",
+      "Season": "Winter 2024",
+      "Year": "2024",
+      "Status": "Interpretation"
+    }
+  },
+  {
+    "id": "bodaybo-gis",
+    "type": "gis",
+    "typeLabel": "GIS project",
+    "title": "GIS Database, Bodaybo Gold District",
+    "district": "bodaybinsky",
+    "districtLabel": "Bodaybinsky District",
+    "image": "gis-bodaybo",
+    "summary": "Unified GIS database of geology, licence blocks and historic workings around Sukhoi Log.",
+    "description": "The project brings geological maps, sampling results, licence boundaries and old placer workings into one database, so that exploration targets in the Bodaybo gold district can be ranked consistently.",
+    "facts": {
+      "Area of interest": "Sukhoi Log deposit and surroundings",
+      "Map scale": "1:200,000",
+      "Layers": "Geology, topography, licences, samples",
+      "Year": "2025",
+      "Status": "Active"
+    }
+  }
+]

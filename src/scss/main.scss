@@ -1,0 +1,14 @@
+// ==========================================================================
+// IrkGeo Portal: main stylesheet (Sass entry point, compiled by Vite)
+// Naming: BEM (block__element--modifier); layout: mobile-first.
+// ==========================================================================
+@use "base";
+@use "buttons";
+@use "header";
+@use "hero";
+@use "map";
+@use "projects";
+@use "about";
+@use "contacts";
+@use "footer";
+@use "modal";

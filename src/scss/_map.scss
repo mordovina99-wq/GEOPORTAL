@@ -1,0 +1,159 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+// Interactive SVG map in the hero (BEM block "geo-map")
+.geo-map {
+  grid-area: map;
+  margin: 0;
+
+  &__frame {
+    position: relative;
+    background: $c-surface;
+    border: 1px solid rgba($c-ochre, 0.6);
+    border-radius: $radius;
+    padding: 0.5rem;
+    box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.6);
+  }
+
+  &__svg { width: 100%; }
+
+  &__grid {
+    path { stroke: $c-line; stroke-width: 1; fill: none; }
+    text { font-size: 10px; fill: $c-umber-600; font-family: $font-sans; }
+  }
+
+  &__region {
+    fill: #eadcc4;
+    stroke: $c-umber-900;
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+
+  &__lake { fill: #7f97a0; stroke: #4e5a63; stroke-width: 1; }
+  &__river { fill: none; stroke: #7f97a0; stroke-width: 2.2; stroke-linecap: round; }
+  &__hatch { stroke: $c-slate; stroke-width: 1.5; }
+
+  &__area {
+    fill: url(#hatch);
+    stroke: $c-slate;
+    stroke-width: 1.5;
+    stroke-dasharray: 5 3;
+  }
+
+  &__lines path { stroke: $c-slate; stroke-width: 2.5; stroke-dasharray: 8 4; fill: none; }
+
+  &__city { fill: $c-umber-900; }
+  &__city--capital { fill: $c-sienna; stroke: $c-umber-900; stroke-width: 1.5; }
+
+  &__label {
+    font-family: $font-sans;
+    font-size: 12px;
+    fill: $c-umber-900;
+
+    &--feature { font-style: italic; fill: #3d5560; font-size: 11px; }
+  }
+
+  &__scale path { stroke: $c-umber-900; stroke-width: 2; fill: none; }
+  &__scale text, &__north text { font-size: 11px; fill: $c-umber-900; font-family: $font-sans; font-weight: 700; }
+  &__north path { fill: $c-umber-900; }
+
+  // Exploration sites (keyboard-focusable markers)
+  &__site {
+    cursor: pointer;
+    outline: none;
+    transition: opacity $transition;
+
+    .geo-map__marker {
+      stroke: $c-surface;
+      stroke-width: 2.5;
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform $transition, fill $transition;
+    }
+
+    .geo-map__halo {
+      fill: none;
+      stroke: $c-sienna;
+      stroke-width: 3;
+      opacity: 0;
+      transition: opacity $transition;
+    }
+
+    &--well .geo-map__marker { fill: $c-moss; }
+    &--seismic .geo-map__marker { fill: $c-slate; }
+    &--gis .geo-map__marker { fill: $c-sienna; }
+
+    &:hover,
+    &:focus-visible,
+    &.is-active {
+      .geo-map__marker { transform: scale(1.45); }
+      .geo-map__halo { opacity: 1; }
+    }
+
+    // Dimmed when the project filter excludes this district
+    &.is-dimmed { opacity: 0.25; }
+  }
+
+  @include motion-safe {
+    &__site--well .geo-map__halo { animation: pulse 2.4s ease-out infinite; }
+  }
+
+  // HTML tooltip positioned by JS over the SVG
+  &__tooltip {
+    position: absolute;
+    z-index: 2;
+    width: max-content;
+    max-width: 240px;
+    padding: 0.6rem 0.8rem;
+    background: $c-umber-900;
+    color: $c-paper;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    border-radius: $radius;
+    pointer-events: auto;
+    transform: translate(-50%, calc(-100% - 14px));
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+
+    strong { display: block; font-family: $font-serif; font-size: 0.95rem; }
+
+    button {
+      margin-top: 0.4rem;
+      padding: 0.3rem 0.6rem;
+      border: 1px solid $c-ochre;
+      border-radius: 4px;
+      background: transparent;
+      color: $c-sand;
+      font-size: 0.8rem;
+      @include focus-ring($c-ochre);
+    }
+  }
+
+  &__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+    color: $c-sand;
+  }
+
+  &__key::before {
+    content: "";
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-right: 0.4rem;
+    vertical-align: -1px;
+    border: 2px solid $c-surface;
+  }
+
+  &__key--well::before { background: $c-moss; border-radius: 50%; }
+  &__key--seismic::before { background: $c-slate; transform: rotate(45deg); }
+  &__key--gis::before { background: $c-sienna; }
+  &__hint { flex-basis: 100%; color: rgba($c-paper, 0.75); }
+}
+
+@keyframes pulse {
+  0% { opacity: 0.9; }
+  70%, 100% { opacity: 0; }
+}

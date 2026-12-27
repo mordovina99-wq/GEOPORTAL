@@ -1,0 +1,38 @@
+// ==========================================================================
+// Design tokens: earthy "geological" palette, type scale, breakpoints
+// ==========================================================================
+
+// Palette
+$c-umber-900: #2a211b;   // darkest ink
+$c-umber-800: #2f2620;   // header / footer background
+$c-umber-600: #5a4a3d;   // muted text
+$c-sienna:    #9a5b2a;   // primary accent (burnt sienna)
+$c-sienna-dk: #7d4720;   // accent hover
+$c-ochre:     #c4a174;   // secondary accent
+$c-sand:      #d9c3a0;   // sandstone
+$c-moss:      #56633f;   // well / success colour
+$c-slate:     #4e5a63;   // seismic colour
+$c-paper:     #f3ede2;   // page background
+$c-surface:   #fbf8f2;   // cards and panels
+$c-line:      #ddd0bb;   // borders
+$c-error:     #a1271c;
+
+// Typography
+$font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$font-serif: Georgia, "Times New Roman", Times, serif;
+
+// Layout
+$container: 1200px;
+$radius: 6px;
+$gap: 1.5rem;
+$header-h: 64px;
+
+// Breakpoints (mobile-first, min-width)
+$breakpoints: (
+  sm: 480px,
+  md: 768px,
+  lg: 1024px,
+  xl: 1440px
+);
+
+$transition: 200ms ease;

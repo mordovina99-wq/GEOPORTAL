@@ -1,0 +1,82 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.contacts {
+  &__inner {
+    display: grid;
+    gap: 2rem;
+    grid-template-areas:
+      "header"
+      "form"
+      "location";
+
+    @include mq(lg) {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      grid-template-areas:
+        "header header"
+        "form location";
+      align-items: start;
+    }
+  }
+
+  &__header { grid-area: header; margin-bottom: 0; }
+  &__form { grid-area: form; }
+  &__location { grid-area: location; }
+}
+
+.form {
+  display: grid;
+  gap: 1rem 1.25rem;
+  @include surface(1.5rem);
+
+  @include mq(md) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  &__field { display: flex; flex-direction: column; }
+  &__field--wide { @include mq(md) { grid-column: 1 / -1; } }
+
+  &__label { margin-bottom: 0.35rem; font-weight: 600; }
+
+  &__input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.65rem 0.8rem;
+    border: 2px solid var(--c-line);
+    border-radius: $radius;
+    background: #fff;
+    color: var(--c-ink);
+    transition: border-color $transition;
+
+    &:focus { outline: none; border-color: $c-sienna; }
+    &[aria-invalid="true"] { border-color: $c-error; }
+    &--area { resize: vertical; min-height: 140px; }
+  }
+
+  &__error { min-height: 1.4em; line-height: 1.4; margin: 0.3rem 0 0; font-size: 0.85rem; color: $c-error; }
+
+  &__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  &__status { margin: 0; font-weight: 600; color: $c-moss; }
+}
+
+.location {
+  @include surface(1.5rem);
+
+  &__title { font-size: 1.3rem; }
+  &__map { margin: 0 0 1rem; border: 1px solid var(--c-line); border-radius: $radius; overflow: hidden; }
+  &__ground { fill: #eadcc4; }
+  &__water { fill: #7f97a0; }
+  &__water--thin { fill: none; stroke: #7f97a0; stroke-width: 6; }
+  &__roads path { stroke: #fbf8f2; stroke-width: 6; fill: none; stroke-linecap: round; }
+  &__label { font-family: $font-sans; font-size: 13px; fill: $c-umber-600; font-style: italic; }
+  &__label--strong { font-style: normal; font-weight: 700; fill: $c-umber-900; font-size: 15px; }
+  &__pin path { fill: $c-sienna; stroke: $c-umber-900; stroke-width: 2; }
+  &__pin-dot { fill: $c-surface; }
+
+  &__address { font-style: normal; margin-bottom: 0.75rem; }
+  &__list { margin: 0; padding-left: 1.1rem; color: var(--c-muted); }
+}

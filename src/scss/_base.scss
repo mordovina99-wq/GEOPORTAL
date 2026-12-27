@@ -1,0 +1,125 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+// CSS custom properties make the palette available to JS and inline SVG
+:root {
+  --c-ink: #{$c-umber-900};
+  --c-muted: #{$c-umber-600};
+  --c-accent: #{$c-sienna};
+  --c-accent-dk: #{$c-sienna-dk};
+  --c-ochre: #{$c-ochre};
+  --c-sand: #{$c-sand};
+  --c-moss: #{$c-moss};
+  --c-slate: #{$c-slate};
+  --c-bg: #{$c-paper};
+  --c-surface: #{$c-surface};
+  --c-line: #{$c-line};
+  --c-dark: #{$c-umber-800};
+  --header-h: #{$header-h};
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: $font-sans;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--c-ink);
+  background: var(--c-bg);
+}
+
+h1, h2, h3 {
+  font-family: $font-serif;
+  line-height: 1.2;
+  margin: 0 0 0.75rem;
+  font-weight: 700;
+}
+
+p { margin: 0 0 1rem; }
+
+a {
+  color: var(--c-accent-dk);
+  @include focus-ring;
+}
+
+img, svg { display: block; max-width: 100%; height: auto; }
+
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+
+.container {
+  width: 100%;
+  max-width: $container;
+  margin-inline: auto;
+  padding-inline: 1rem;
+
+  @include mq(md) { padding-inline: 2rem; }
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  background: var(--c-accent);
+  color: #fff;
+  border-radius: $radius;
+
+  &:focus { top: 0.5rem; }
+}
+
+// Shared section heading block (BEM block "section")
+.section {
+  @include section-padding;
+
+  &__header {
+    max-width: 46rem;
+    margin-bottom: 2rem;
+  }
+
+  &__eyebrow {
+    margin: 0 0 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--c-accent-dk);
+  }
+
+  &__title {
+    font-size: clamp(1.75rem, 1.3rem + 2vw, 2.5rem);
+  }
+
+  &__text { color: var(--c-muted); }
+}

@@ -1,0 +1,125 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.projects {
+  &__inner {
+    display: grid;
+    grid-template-areas:
+      "header"
+      "filter"
+      "count"
+      "grid"
+      "note";
+  }
+
+  &__header { grid-area: header; }
+  &__filter { grid-area: filter; }
+  &__count { grid-area: count; margin: 1rem 0 1.25rem; font-size: 0.9rem; color: var(--c-muted); }
+  &__note { grid-area: note; margin-top: 1.5rem; font-size: 0.85rem; color: var(--c-muted); }
+
+  // Card gallery: 1 column on phones, 2 on tablets, 3 x 2 on desktop
+  &__grid {
+    grid-area: grid;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $gap;
+
+    @include mq(md) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @include mq(lg) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+}
+
+// Filter toolbar built with Flexbox
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  &__btn {
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    border: 2px solid var(--c-line);
+    border-radius: 999px;
+    background: var(--c-surface);
+    color: var(--c-ink);
+    font-weight: 600;
+    transition: background-color $transition, border-color $transition, color $transition;
+    @include focus-ring;
+
+    &:hover { border-color: $c-sienna; }
+
+    &[aria-pressed="true"] {
+      background: $c-umber-800;
+      border-color: $c-umber-800;
+      color: $c-paper;
+    }
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: $radius;
+  transition: opacity 250ms ease, transform 250ms ease, box-shadow $transition;
+
+  @include motion-safe {
+    &:hover { transform: translateY(-4px); box-shadow: 0 14px 28px -18px rgba($c-umber-900, 0.55); }
+  }
+
+  // States toggled by the filter script
+  &.is-hiding { opacity: 0; transform: scale(0.96); }
+  &.is-hidden { display: none; }
+  &.is-highlighted { outline: 3px solid $c-sienna; outline-offset: 2px; }
+
+  &__media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  &__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.25rem;
+  }
+
+  &__type {
+    align-self: flex-start;
+    margin-bottom: 0.6rem;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #fff;
+
+    &--well { background: $c-moss; }
+    &--seismic { background: $c-slate; }
+    &--gis { background: $c-sienna-dk; }
+  }
+
+  &__title { font-size: 1.25rem; margin-bottom: 0.25rem; }
+  &__district { font-size: 0.9rem; font-weight: 600; color: var(--c-accent-dk); margin-bottom: 0.6rem; }
+  &__text { color: var(--c-muted); font-size: 0.95rem; }
+
+  &__meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin: auto 0 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--c-line);
+    font-size: 0.85rem;
+
+    dt { color: var(--c-muted); }
+    dd { margin: 0; font-weight: 700; }
+  }
+
+  &__more { align-self: flex-start; }
+}

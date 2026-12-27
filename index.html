@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Geological Exploration of the Irkutsk Region | IrkGeo Portal</title>
+  <meta name="description" content="Static geoportal presenting exploration wells, seismic surveys and GIS projects in the Irkutsk Region, Eastern Siberia: interactive map, project gallery and contacts.">
+  <meta name="author" content="Lyubov Mordovina">
+  <meta name="theme-color" content="#2f2620">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Geological Exploration of the Irkutsk Region">
+  <meta property="og:description" content="Wells, seismic surveys and GIS projects of the Irkutsk Region on one interactive map.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" type="image/webp" href="images/hero-contours-960.webp" imagesrcset="images/hero-contours-960.webp 960w, images/hero-contours-1920.webp 1920w" imagesizes="100vw">
+  <link rel="stylesheet" href="./src/scss/main.scss">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===== Header: logo and primary navigation ===== -->
+  <header class="header" id="top">
+    <div class="header__inner container">
+      <a class="logo" href="#home">
+        <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <rect width="40" height="40" rx="6" fill="#9a5b2a"/>
+          <path d="M4 14c6-3 10 2 16-1s10-2 16 1v5c-6-3-10-2-16 1s-10-2-16 1z" fill="#d9c3a0"/>
+          <path d="M4 23c6-3 10 2 16-1s10-2 16 1v5c-6-3-10-2-16 1s-10-2-16 1z" fill="#5d6b45"/>
+          <path d="M20 4v29" stroke="#2a211b" stroke-width="3"/>
+          <circle cx="20" cy="33" r="3.5" fill="#2a211b"/>
+        </svg>
+        <span class="logo__text">IrkGeo <span class="logo__accent">Portal</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span class="visually-hidden">Menu</span>
+      </button>
+      <nav class="nav" id="primary-nav" aria-label="Primary">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#home">Home</a></li>
+          <li><a class="nav__link" href="#projects">Projects</a></li>
+          <li><a class="nav__link" href="#map">Map</a></li>
+          <li><a class="nav__link" href="#about">About</a></li>
+          <li><a class="nav__link" href="#contacts">Contacts</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===== Hero: title, call to action and interactive SVG map ===== -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <picture class="hero__bg" aria-hidden="true">
+        <source type="image/webp" srcset="images/hero-contours-960.webp 960w, images/hero-contours-1920.webp 1920w" sizes="100vw">
+        <img src="images/hero-contours-960.webp" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
+      </picture>
+      <div class="hero__inner container">
+        <div class="hero__content">
+          <p class="hero__eyebrow">Eastern Siberia · Siberian Platform</p>
+          <h1 class="hero__title" id="hero-title">Geological Exploration of the Irkutsk Region</h1>
+          <p class="hero__lead">Exploration wells, seismic surveys and geodata projects across one of Russia’s key oil, gas and gold provinces, gathered on a single interactive map.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#projects">Explore projects</a>
+            <a class="btn btn--ghost" href="#map">Open the map</a>
+          </div>
+          <dl class="hero__stats">
+            <div class="hero__stat"><dt>Region area</dt><dd>774,846 km²</dd></div>
+            <div class="hero__stat"><dt>Featured projects</dt><dd>6</dd></div>
+            <div class="hero__stat"><dt>Districts covered</dt><dd>4</dd></div>
+          </dl>
+        </div>
+
+        <figure class="geo-map" id="map">
+          <div class="geo-map__frame">
+            <svg class="geo-map__svg" viewBox="30 20 530 545" role="img" aria-labelledby="map-title map-desc" focusable="false">
+            <title id="map-title">Schematic map of the Irkutsk Region</title>
+            <desc id="map-desc">Simplified outline of the Irkutsk Region with Lake Baikal, the Angara, Lena and Lower Tunguska rivers, major towns and six exploration sites: three wells, two seismic surveys and one GIS project.</desc>
+            <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V6" class="geo-map__hatch"/></pattern></defs>
+            <g class="geo-map__grid" aria-hidden="true"><path d="M19 526H556"/><path d="M19 446H556"/><path d="M19 366H556"/><path d="M19 286H556"/><path d="M19 206H556"/><path d="M19 126H556"/><path d="M19 46H556"/><path d="M126 6V566"/><path d="M234 6V566"/><path d="M341 6V566"/><path d="M448 6V566"/></g>
+            <path class="geo-map__region" d="M147.5 154.0C154.7 144.0 171.5 142.0 181.9 130.0C192.3 118.0 199.8 98.0 209.9 82.0C219.9 66.0 232.4 40.7 242.1 34.0C251.8 27.3 261.1 33.3 267.9 42.0C274.7 50.7 275.8 72.0 282.9 86.0C290.1 100.0 301.2 114.7 310.9 126.0C320.6 137.3 330.2 143.3 341.0 154.0C351.7 164.7 362.8 180.0 375.4 190.0C387.9 200.0 401.9 207.3 416.2 214.0C430.5 220.7 446.6 222.0 461.3 230.0C476.0 238.0 491.8 250.0 504.3 262.0C516.9 274.0 534.4 290.7 536.6 302.0C538.7 313.3 528.3 324.7 517.2 330.0C506.1 335.3 485.7 332.0 469.9 334.0C454.2 336.0 437.3 336.0 422.6 342.0C408.0 348.0 394.3 363.3 381.8 370.0C369.3 376.7 356.4 377.3 347.4 382.0C338.5 386.7 334.2 388.0 328.1 398.0C322.0 408.0 318.8 427.3 310.9 442.0C303.0 456.7 290.8 474.0 280.8 486.0C270.8 498.0 260.0 505.3 250.7 514.0C241.4 522.7 232.4 532.7 224.9 538.0C217.4 543.3 211.7 547.3 205.6 546.0C199.5 544.7 195.2 534.7 188.4 530.0C181.6 525.3 173.7 522.0 164.7 518.0C155.8 514.0 144.3 512.0 134.7 506.0C125.0 500.0 116.7 488.7 106.7 482.0C96.7 475.3 83.1 472.7 74.5 466.0C65.9 459.3 59.8 452.0 55.1 442.0C50.5 432.0 45.8 417.3 46.5 406.0C47.3 394.7 53.7 384.7 59.4 374.0C65.2 363.3 72.0 352.0 80.9 342.0C89.9 332.0 105.6 325.3 113.2 314.0C120.7 302.7 119.6 287.3 126.1 274.0C132.5 260.7 149.7 248.0 151.8 234.0C154.0 220.0 139.7 203.3 139.0 190.0C138.2 176.7 140.4 164.0 147.5 154.0Z"/>
+            <path class="geo-map__river" d="M230.3 531.2C228.3 528.4 221.4 518.9 218.0 514.4C214.6 509.9 213.7 510.7 209.9 504.0C206.0 497.3 199.5 486.3 194.8 474.0C190.2 461.7 187.7 449.0 181.9 430.0C176.2 411.0 162.6 378.7 160.4 360.0C158.3 341.3 165.1 330.3 169.0 318.0C173.0 305.7 185.5 294.0 184.1 286.0C182.7 278.0 169.4 273.0 160.4 270.0C151.5 267.0 135.4 268.3 130.4 268.0"/>
+            <path class="geo-map__river" d="M300.1 448.0C294.8 445.0 278.3 435.7 267.9 430.0C257.5 424.3 242.1 423.3 237.8 414.0C233.5 404.7 240.1 387.3 242.1 374.0C244.1 360.7 244.5 343.7 249.9 334.4C255.2 325.1 266.0 324.6 274.4 318.0C282.7 311.4 290.8 302.8 300.1 294.8C309.5 286.8 319.8 278.1 330.2 270.0C340.6 261.9 351.4 253.3 362.5 246.0C373.6 238.7 391.1 229.3 396.9 226.0"/>
+            <path class="geo-map__river" d="M280.8 302.0C281.9 292.7 283.7 264.0 287.2 246.0C290.8 228.0 300.5 209.1 302.3 194.0C304.1 178.9 302.6 168.5 298.0 155.2C293.3 141.9 282.9 129.5 274.4 114.0C265.8 98.5 251.1 70.7 246.4 62.0"/>
+            <path class="geo-map__lake" d="M206.7 544.0C208.8 544.7 218.3 539.3 224.9 536.0C231.5 532.7 239.2 529.3 246.4 524.0C253.6 518.7 261.1 511.0 267.9 504.0C274.7 497.0 281.2 490.3 287.2 482.0C293.3 473.7 299.4 464.0 304.4 454.0C309.5 444.0 313.4 432.0 317.3 422.0C321.3 412.0 325.0 402.3 328.1 394.0C331.1 385.7 335.4 375.0 335.6 372.0C335.8 369.0 331.8 371.0 329.2 376.0C326.5 381.0 322.9 393.7 319.5 402.0C316.1 410.3 313.0 417.0 308.7 426.0C304.4 435.0 299.4 447.3 293.7 456.0C288.0 464.7 281.2 471.0 274.4 478.0C267.5 485.0 260.0 491.3 252.9 498.0C245.7 504.7 238.2 512.3 231.4 518.0C224.6 523.7 216.1 527.7 212.0 532.0C207.9 536.3 204.5 543.3 206.7 544.0Z"/>
+            <g aria-hidden="true"><text class="geo-map__label geo-map__label--feature" x="285" y="486" transform="rotate(48 285 486)">Lake Baikal</text><text class="geo-map__label geo-map__label--feature" x="173" y="406" transform="rotate(-70 173 406)">Angara</text><text class="geo-map__label geo-map__label--feature" x="341" y="248" transform="rotate(22 341 248)">Lena</text><text class="geo-map__label geo-map__label--feature" x="292" y="118" transform="rotate(-50 292 118)">Lower Tunguska</text></g>
+            <rect class="geo-map__area" x="234" y="264" width="68" height="40" rx="4" transform="rotate(-14 268 284)" data-area="yar-3d"/>
+            <g class="geo-map__lines" data-area="nepa-2d"><path d="M238 222L298 182"/><path d="M246 182L289 226"/></g>
+            <g class="geo-map__cities" aria-hidden="true"><circle cx="218" cy="514" r="4.5" class="geo-map__city geo-map__city--capital"/><text x="226" y="524" text-anchor="start" class="geo-map__label">Irkutsk</text><circle cx="210" cy="504" r="3" class="geo-map__city"/><text x="202" y="500" text-anchor="end" class="geo-map__label">Angarsk</text><circle cx="161" cy="360" r="3" class="geo-map__city"/><text x="153" y="354" text-anchor="end" class="geo-map__label">Bratsk</text><circle cx="185" cy="286" r="3" class="geo-map__city"/><text x="177" y="280" text-anchor="end" class="geo-map__label">Ust-Ilimsk</text><circle cx="250" cy="334" r="3" class="geo-map__city"/><text x="242" y="346" text-anchor="end" class="geo-map__label">Ust-Kut</text><circle cx="300" cy="295" r="3" class="geo-map__city"/><text x="308" y="307" text-anchor="start" class="geo-map__label">Kirensk</text><circle cx="237" cy="414" r="3" class="geo-map__city"/><text x="229" y="418" text-anchor="end" class="geo-map__label">Zhigalovo</text><circle cx="83" cy="368" r="3" class="geo-map__city"/><text x="87" y="384" text-anchor="middle" class="geo-map__label">Taishet</text><circle cx="431" cy="292" r="3" class="geo-map__city"/><text x="423" y="306" text-anchor="end" class="geo-map__label">Bodaybo</text><circle cx="298" cy="155" r="3" class="geo-map__city"/><text x="290" y="147" text-anchor="end" class="geo-map__label">Erbogachen</text></g>
+            <g class="geo-map__grid geo-map__grid--labels" aria-hidden="true"><text x="38" y="523">52°N</text><text x="38" y="443">54°N</text><text x="38" y="363">56°N</text><text x="38" y="283">58°N</text><text x="38" y="203">60°N</text><text x="38" y="123">62°N</text><text x="38" y="43">64°N</text><text x="129" y="560">100°E</text><text x="237" y="560">105°E</text><text x="344" y="560">110°E</text><text x="451" y="560">115°E</text></g>
+            <g class="geo-map__sites"><g class="geo-map__site geo-map__site--well" data-id="vch-well" data-region="katangsky" tabindex="0" role="button" aria-label="Exploration well VCh-112, Verkhnechonskoye field"><circle class="geo-map__halo" cx="306" cy="172" r="13"/><circle class="geo-map__marker" cx="306" cy="172" r="7"/></g><g class="geo-map__site geo-map__site--well" data-id="yar-well" data-region="ust-kutsky" tabindex="0" role="button" aria-label="Appraisal well YR-45, Yaraktinskoye field"><circle class="geo-map__halo" cx="250" cy="268" r="13"/><circle class="geo-map__marker" cx="250" cy="268" r="7"/></g><g class="geo-map__site geo-map__site--well" data-id="kov-well" data-region="zhigalovsky" tabindex="0" role="button" aria-label="Exploration well KV-73, Kovyktinskoye field"><circle class="geo-map__halo" cx="253" cy="396" r="13"/><circle class="geo-map__marker" cx="253" cy="396" r="7"/></g><g class="geo-map__site geo-map__site--seismic" data-id="yar-3d" data-region="ust-kutsky" tabindex="0" role="button" aria-label="3D seismic survey Yarakta North"><circle class="geo-map__halo" cx="268" cy="284" r="13"/><path class="geo-map__marker" d="M268 275L277 284L268 293L259 284Z"/></g><g class="geo-map__site geo-map__site--seismic" data-id="nepa-2d" data-region="katangsky" tabindex="0" role="button" aria-label="2D seismic profiling, Nepa Arch"><circle class="geo-map__halo" cx="268" cy="202" r="13"/><path class="geo-map__marker" d="M268 193L277 202L268 211L259 202Z"/></g><g class="geo-map__site geo-map__site--gis" data-id="bodaybo-gis" data-region="bodaybinsky" tabindex="0" role="button" aria-label="GIS database, Bodaybo gold district"><circle class="geo-map__halo" cx="455" cy="282" r="13"/><rect class="geo-map__marker" x="448" y="275" width="14" height="14"/></g></g>
+            <g class="geo-map__scale" aria-hidden="true"><path d="M352 502h72M352 497v10M424 497v10"/><text x="388" y="493" text-anchor="middle">200 km</text></g>
+            <g class="geo-map__north" aria-hidden="true" transform="translate(502 74)"><path d="M0 -22L8 8L0 2L-8 8Z"/><text y="22" text-anchor="middle">N</text></g>
+            </svg>
+            <div class="geo-map__tooltip" id="map-tooltip" role="status" aria-live="polite" hidden></div>
+          </div>
+          <figcaption class="geo-map__legend">
+            <span class="geo-map__key geo-map__key--well">Well</span>
+            <span class="geo-map__key geo-map__key--seismic">Seismic survey</span>
+            <span class="geo-map__key geo-map__key--gis">GIS project</span>
+            <span class="geo-map__hint">Hover or select a marker for details. Schematic, not to survey accuracy.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== Projects: filter toolbar and card gallery ===== -->
+    <section class="projects section" id="projects" aria-labelledby="projects-title">
+      <div class="projects__inner container">
+        <header class="section__header projects__header">
+          <p class="section__eyebrow">Portfolio</p>
+          <h2 class="section__title" id="projects-title">Exploration projects</h2>
+          <p class="section__text">Three wells, two seismic surveys and one GIS project. Filter by district to see where the work is concentrated; your choice is remembered on this device.</p>
+        </header>
+
+        <div class="filter projects__filter" role="group" aria-label="Filter projects by district">
+          <button class="filter__btn" type="button" data-filter="all" aria-pressed="true">All districts</button>
+          <button class="filter__btn" type="button" data-filter="katangsky" aria-pressed="false">Katangsky</button>
+          <button class="filter__btn" type="button" data-filter="ust-kutsky" aria-pressed="false">Ust-Kutsky</button>
+          <button class="filter__btn" type="button" data-filter="zhigalovsky" aria-pressed="false">Zhigalovsky</button>
+          <button class="filter__btn" type="button" data-filter="bodaybinsky" aria-pressed="false">Bodaybinsky</button>
+        </div>
+        <p class="projects__count" id="projects-count" role="status" aria-live="polite">Showing 6 of 6 projects</p>
+
+        <div class="projects__grid">
+          <article class="card" data-region="katangsky" data-type="well" data-id="vch-well">
+            <picture class="card__media">
+              <source type="image/webp" srcset="images/well-verkhnechonsk-400.webp 400w, images/well-verkhnechonsk-640.webp 640w" sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 92vw">
+              <img src="images/well-verkhnechonsk-640.webp" alt="" width="640" height="400" loading="lazy" decoding="async">
+            </picture>
+            <div class="card__body">
+              <p class="card__type card__type--well">Exploration well</p>
+              <h3 class="card__title">Exploration Well VCh-112</h3>
+              <p class="card__district">Katangsky District</p>
+              <p class="card__text">Step-out well on the northern flank of the Verkhnechonskoye oil and gas condensate field.</p>
+              <dl class="card__meta">
+                <div><dt>Total depth</dt><dd>1,750 m</dd></div>
+                <div><dt>Status</dt><dd>Completed</dd></div>
+              </dl>
+              <button class="btn btn--small card__more" type="button" data-open="vch-well">Details<span class="visually-hidden">: Exploration Well VCh-112</span></button>
+            </div>
+          </article>
+          <article class="card" data-region="ust-kutsky" data-type="well" data-id="yar-well">
+            <picture class="card__media">
+              <source type="image/webp" srcset="images/well-yarakta-400.webp 400w, images/well-yarakta-640.webp 640w" sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 92vw">
+              <img src="images/well-yarakta-640.webp" alt="" width="640" height="400" loading="lazy" decoding="async">
+            </picture>
+            <div class="card__body">
+              <p class="card__type card__type--well">Appraisal well</p>
+              <h3 class="card__title">Appraisal Well YR-45</h3>
+              <p class="card__district">Ust-Kutsky District</p>
+              <p class="card__text">Appraisal well to refine reservoir properties of the Yaraktinskoye oil and gas condensate field.</p>
+              <dl class="card__meta">
+                <div><dt>Total depth</dt><dd>2,850 m</dd></div>
+                <div><dt>Status</dt><dd>Well testing</dd></div>
+              </dl>
+              <button class="btn btn--small card__more" type="button" data-open="yar-well">Details<span class="visually-hidden">: Appraisal Well YR-45</span></button>
+            </div>
+          </article>
+          <article class="card" data-region="zhigalovsky" data-type="well" data-id="kov-well">
+            <picture class="card__media">
+              <source type="image/webp" srcset="images/well-kovykta-400.webp 400w, images/well-kovykta-640.webp 640w" sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 92vw">
+              <img src="images/well-kovykta-640.webp" alt="" width="640" height="400" loading="lazy" decoding="async">
+            </picture>
+            <div class="card__body">
+              <p class="card__type card__type--well">Exploration well</p>
+              <h3 class="card__title">Exploration Well KV-73</h3>
+              <p class="card__district">Zhigalovsky District</p>
+              <p class="card__text">Deep exploration well in the southern part of the Kovyktinskoye gas condensate field.</p>
+              <dl class="card__meta">
+                <div><dt>Total depth</dt><dd>3,350 m</dd></div>
+                <div><dt>Status</dt><dd>Drilling</dd></div>
+              </dl>
+              <button class="btn btn--small card__more" type="button" data-open="kov-well">Details<span class="visually-hidden">: Exploration Well KV-73</span></button>
+            </div>
+          </article>
+          <article class="card" data-region="ust-kutsky" data-type="seismic" data-id="yar-3d">
+            <picture class="card__media">
+              <source type="image/webp" srcset="images/seismic-3d-yarakta-400.webp 400w, images/seismic-3d-yarakta-640.webp 640w" sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 92vw">
+              <img src="images/seismic-3d-yarakta-640.webp" alt="" width="640" height="400" loading="lazy" decoding="async">
+            </picture>
+            <div class="card__body">
+              <p class="card__type card__type--seismic">3D seismic survey</p>
+              <h3 class="card__title">3D Seismic Survey Yarakta North</h3>
+              <p class="card__district">Ust-Kutsky District</p>
+              <p class="card__text">3D survey north of the Yaraktinskoye field to map faults and sandstone pinch-outs.</p>
+              <dl class="card__meta">
+                <div><dt>Season</dt><dd>Winter 2023</dd></div>
+                <div><dt>Status</dt><dd>Processing</dd></div>
+              </dl>
+              <button class="btn btn--small card__more" type="button" data-open="yar-3d">Details<span class="visually-hidden">: 3D Seismic Survey Yarakta North</span></button>
+            </div>
+          </article>
+          <article class="card" data-region="katangsky" data-type="seismic" data-id="nepa-2d">
+            <picture class="card__media">
+              <source type="image/webp" srcset="images/seismic-2d-nepa-400.webp 400w, images/seismic-2d-nepa-640.webp 640w" sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 92vw">
+              <img src="images/seismic-2d-nepa-640.webp" alt="" width="640" height="400" loading="lazy" decoding="async">
+            </picture>
+            <div class="card__body">
+              <p class="card__type card__type--seismic">2D seismic survey</p>
+              <h3 class="card__title">2D Seismic Profiling, Nepa Arch</h3>
+              <p class="card__district">Katangsky District</p>
+              <p class="card__text">Regional 2D lines across the Nepa Arch to find new structural traps.</p>
+              <dl class="card__meta">
+                <div><dt>Season</dt><dd>Winter 2024</dd></div>
+                <div><dt>Status</dt><dd>Interpretation</dd></div>
+              </dl>
+              <button class="btn btn--small card__more" type="button" data-open="nepa-2d">Details<span class="visually-hidden">: 2D Seismic Profiling, Nepa Arch</span></button>
+            </div>
+          </article>
+          <article class="card" data-region="bodaybinsky" data-type="gis" data-id="bodaybo-gis">
+            <picture class="card__media">
+              <source type="image/webp" srcset="images/gis-bodaybo-400.webp 400w, images/gis-bodaybo-640.webp 640w" sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 92vw">
+              <img src="images/gis-bodaybo-640.webp" alt="" width="640" height="400" loading="lazy" decoding="async">
+            </picture>
+            <div class="card__body">
+              <p class="card__type card__type--gis">GIS project</p>
+              <h3 class="card__title">GIS Database, Bodaybo Gold District</h3>
+              <p class="card__district">Bodaybinsky District</p>
+              <p class="card__text">Unified GIS database of geology, licence blocks and historic workings around Sukhoi Log.</p>
+              <dl class="card__meta">
+                <div><dt>Map scale</dt><dd>1:200,000</dd></div>
+                <div><dt>Status</dt><dd>Active</dd></div>
+              </dl>
+              <button class="btn btn--small card__more" type="button" data-open="bodaybo-gis">Details<span class="visually-hidden">: GIS Database, Bodaybo Gold District</span></button>
+            </div>
+          </article>
+        </div>
+        <p class="projects__note">Field and district names are public. Well numbers, depths, volumes and map positions are illustrative values prepared for this educational project.</p>
+      </div>
+    </section>
+
+    <!-- ===== About: project author ===== -->
+    <section class="about section" id="about" aria-labelledby="about-title">
+      <div class="about__inner container">
+        <header class="section__header">
+          <p class="section__eyebrow">About the project</p>
+          <h2 class="section__title" id="about-title">Course project author</h2>
+        </header>
+        <article class="author">
+          <div class="author__badge" aria-hidden="true">LM</div>
+          <div class="author__body">
+            <h3 class="author__name">Lyubov Alekseevna Mordovina <span class="author__native" lang="ru">(Мордовина Любовь Алексеевна)</span></h3>
+            <dl class="author__facts">
+              <div><dt>Group</dt><dd>ITGb-25-1 <span lang="ru">(ИТГб-25-1)</span></dd></div>
+              <div><dt>Institute</dt><dd>Siberian School of Geosciences</dd></div>
+              <div><dt>University</dt><dd>Irkutsk National Research Technical University (INRTU)</dd></div>
+              <div><dt>Discipline</dt><dd>Introduction to Web Technologies</dd></div>
+              <div><dt>Degree programme</dt><dd>09.03.02 Information Systems and Technologies</dd></div>
+            </dl>
+            <p class="author__text">The portal is a course project built with HTML5, Sass, vanilla JavaScript and SVG, bundled with Vite and published on GitHub Pages. It works entirely in the browser, without a server.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Contacts: static feedback form and location map ===== -->
+    <section class="contacts section" id="contacts" aria-labelledby="contacts-title">
+      <div class="contacts__inner container">
+        <header class="section__header contacts__header">
+          <p class="section__eyebrow">Get in touch</p>
+          <h2 class="section__title" id="contacts-title">Contacts</h2>
+          <p class="section__text">Questions about the data or the portal? Leave a message. This is a static site, so the form checks your input but does not send it anywhere.</p>
+        </header>
+
+        <form class="form contacts__form" id="contact-form" novalidate>
+          <div class="form__field">
+            <label class="form__label" for="cf-name">Name</label>
+            <input class="form__input" id="cf-name" name="name" type="text" autocomplete="name" required minlength="2">
+            <p class="form__error" id="cf-name-error" aria-live="polite"></p>
+          </div>
+          <div class="form__field">
+            <label class="form__label" for="cf-email">Email</label>
+            <input class="form__input" id="cf-email" name="email" type="email" autocomplete="email" required>
+            <p class="form__error" id="cf-email-error" aria-live="polite"></p>
+          </div>
+          <div class="form__field">
+            <label class="form__label" for="cf-topic">Topic</label>
+            <select class="form__input" id="cf-topic" name="topic">
+              <option value="wells">Well data</option>
+              <option value="seismic">Seismic surveys</option>
+              <option value="gis">GIS and maps</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form__field form__field--wide">
+            <label class="form__label" for="cf-message">Message</label>
+            <textarea class="form__input form__input--area" id="cf-message" name="message" rows="5" required minlength="10"></textarea>
+            <p class="form__error" id="cf-message-error" aria-live="polite"></p>
+          </div>
+          <div class="form__footer form__field--wide">
+            <button class="btn btn--primary" type="submit">Send message</button>
+            <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <aside class="location contacts__location" aria-labelledby="location-title">
+          <h3 class="location__title" id="location-title">Where to find us</h3>
+          <figure class="location__map">
+            <svg viewBox="0 0 400 260" role="img" aria-labelledby="loc-map-title" focusable="false">
+              <title id="loc-map-title">Schematic map of Irkutsk showing INRTU on Lermontov Street, on the left bank of the Angara</title>
+              <rect width="400" height="260" class="location__ground"/>
+              <path class="location__water" d="M330 -10 C300 40 290 70 250 100 S170 150 150 190 S120 250 110 280 L150 280 C160 250 180 210 200 190 S280 130 300 100 S350 30 370 -10Z"/>
+              <path class="location__water location__water--thin" d="M-10 205 C40 200 80 215 120 210"/>
+              <g class="location__roads">
+                <path d="M20 120 L230 40"/><path d="M60 250 L140 60"/><path d="M200 260 L380 150"/>
+                <path d="M300 20 L390 110"/><path d="M0 170 L150 160"/>
+              </g>
+              <text class="location__label" x="312" y="74">Angara</text>
+              <text class="location__label" x="270" y="200">City centre</text>
+              <g class="location__pin">
+                <path d="M98 118c0-11 8-19 18-19s18 8 18 19c0 14-18 30-18 30s-18-16-18-30z"/>
+                <circle cx="116" cy="118" r="6.5" class="location__pin-dot"/>
+              </g>
+              <text class="location__label location__label--strong" x="60" y="172">INRTU</text>
+            </svg>
+          </figure>
+          <address class="location__address">
+            Irkutsk National Research Technical University<br>
+            83 Lermontov Street, Irkutsk, 664074, Russia
+          </address>
+          <ul class="location__list">
+            <li>Email: <a href="mailto:geoportal@example.org">geoportal@example.org</a></li>
+            <li>Office hours: Mon–Fri, 9:00–17:00 (UTC+8)</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="footer__inner container">
+      <div class="footer__brand">
+        <p class="footer__title">IrkGeo Portal</p>
+        <p class="footer__copy">&copy; <span id="year">2026</span> Lyubov Mordovina, group ITGb-25-1. Course project, INRTU.</p>
+      </div>
+      <ul class="footer__social" aria-label="Social networks">
+        <li><a class="footer__link" href="https://github.com/" rel="noopener" target="_blank">GitHub</a></li>
+        <li><a class="footer__link" href="https://vk.com/" rel="noopener" target="_blank">VK</a></li>
+        <li><a class="footer__link" href="https://t.me/" rel="noopener" target="_blank">Telegram</a></li>
+      </ul>
+      <address class="footer__contacts">
+        83 Lermontov St, Irkutsk<br>
+        <a class="footer__link" href="mailto:geoportal@example.org">geoportal@example.org</a>
+      </address>
+    </div>
+  </footer>
+
+  <!-- ===== Project details dialog (filled from data/projects.json) ===== -->
+  <dialog class="modal" id="project-modal" aria-labelledby="modal-title">
+    <div class="modal__box">
+      <button class="modal__close" type="button" aria-label="Close details" data-close>&times;</button>
+      <p class="modal__type" id="modal-type"></p>
+      <h2 class="modal__title" id="modal-title">Project</h2>
+      <p class="modal__text" id="modal-text"></p>
+      <dl class="modal__facts" id="modal-facts"></dl>
+    </div>
+  </dialog>
+
+  <script type="module" src="./src/js/main.js"></script>
+</body>
+</html>

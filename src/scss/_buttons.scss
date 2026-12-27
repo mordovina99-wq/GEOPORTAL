@@ -1,0 +1,40 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.7rem 1.4rem;
+  border: 2px solid transparent;
+  border-radius: $radius;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color $transition, border-color $transition, color $transition, transform $transition;
+  @include focus-ring($c-ochre);
+
+  @include motion-safe {
+    &:active { transform: translateY(1px); }
+  }
+
+  &--primary {
+    @include button-variant($c-sienna, #fff, $c-sienna-dk);
+  }
+
+  &--ghost {
+    background: transparent;
+    color: $c-paper;
+    border-color: rgba($c-paper, 0.6);
+
+    &:hover { background: rgba($c-paper, 0.12); border-color: $c-paper; }
+  }
+
+  &--small {
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    @include button-variant($c-umber-800, $c-paper, $c-sienna-dk);
+  }
+}

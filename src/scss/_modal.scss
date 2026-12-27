@@ -1,0 +1,63 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+// Native <dialog> used as an accessible modal window
+.modal {
+  width: min(560px, calc(100% - 2rem));
+  padding: 0;
+  border: 0;
+  border-radius: $radius;
+  background: var(--c-surface);
+  color: var(--c-ink);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
+
+  &::backdrop { background: rgba($c-umber-900, 0.7); }
+
+  @include motion-safe {
+    &[open] { animation: modal-in 220ms ease-out; }
+  }
+
+  &__box {
+    position: relative;
+    padding: 2rem 1.5rem 1.5rem;
+    border-top: 6px solid $c-sienna;
+  }
+
+  &__close {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--c-ink);
+    font-size: 1.8rem;
+    line-height: 1;
+    @include focus-ring;
+
+    &:hover { background: var(--c-line); }
+  }
+
+  &__type { margin-bottom: 0.25rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c-accent-dk); }
+  &__title { font-size: 1.6rem; padding-right: 2rem; }
+  &__text { color: var(--c-muted); }
+
+  &__facts {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.5rem 1rem;
+    margin: 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--c-line);
+
+    dt { color: var(--c-muted); }
+    dd { margin: 0; font-weight: 600; }
+  }
+}
+
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}

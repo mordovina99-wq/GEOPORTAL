@@ -1,0 +1,113 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--c-dark);
+  color: $c-paper;
+  border-bottom: 3px solid $c-sienna;
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--header-h);
+  }
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: $c-paper;
+  text-decoration: none;
+
+  &__mark { width: 36px; height: 36px; }
+
+  &__text {
+    font-family: $font-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+
+  &__accent { color: $c-ochre; }
+}
+
+// Burger button (hidden from md up)
+.nav-toggle {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: $radius;
+  background: transparent;
+  @include focus-ring($c-ochre);
+
+  @include mq(md) { display: none; }
+
+  &__bar,
+  &__bar::before,
+  &__bar::after {
+    position: absolute;
+    left: 12px;
+    width: 24px;
+    height: 2px;
+    background: $c-paper;
+    transition: transform $transition, opacity $transition;
+    content: "";
+  }
+
+  &__bar { top: 23px; }
+  &__bar::before { left: 0; top: -7px; }
+  &__bar::after { left: 0; top: 7px; }
+
+  &[aria-expanded="true"] &__bar { background: transparent; }
+  &[aria-expanded="true"] &__bar::before { transform: translateY(7px) rotate(45deg); }
+  &[aria-expanded="true"] &__bar::after { transform: translateY(-7px) rotate(-45deg); }
+}
+
+.nav {
+  position: absolute;
+  inset: 100% 0 auto;
+  background: var(--c-dark);
+  border-bottom: 3px solid $c-sienna;
+  display: none;
+
+  &.is-open { display: block; }
+
+  @include mq(md) {
+    position: static;
+    display: block;
+    border: 0;
+  }
+
+  &__list {
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem 1rem 1rem;
+
+    @include mq(md) {
+      display: flex;
+      gap: 0.25rem;
+      padding: 0;
+    }
+  }
+
+  &__link {
+    display: block;
+    padding: 0.75rem 0.9rem;
+    color: $c-paper;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: $radius;
+    transition: background-color $transition, color $transition;
+
+    &:hover,
+    &.is-active {
+      background: rgba($c-paper, 0.1);
+      color: $c-ochre;
+    }
+  }
+}

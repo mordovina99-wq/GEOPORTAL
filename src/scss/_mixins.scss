@@ -1,0 +1,56 @@
+@use "sass:map";
+@use "variables" as *;
+
+// Mobile-first media query: @include mq(md) { ... }
+@mixin mq($key) {
+  @media (min-width: map.get($breakpoints, $key)) {
+    @content;
+  }
+}
+
+// Fluid vertical rhythm for sections
+@mixin section-padding($base: 3.5rem, $wide: 6rem) {
+  padding-block: $base;
+  @include mq(lg) {
+    padding-block: $wide;
+  }
+}
+
+// Button skin with configurable colours
+@mixin button-variant($bg, $fg, $bg-hover: darken-safe($bg)) {
+  background-color: $bg;
+  color: $fg;
+  border-color: $bg;
+
+  &:hover {
+    background-color: $bg-hover;
+    border-color: $bg-hover;
+  }
+}
+
+@function darken-safe($color) {
+  @return color-mix(in srgb, #{$color} 82%, black);
+}
+
+// Visible keyboard focus ring
+@mixin focus-ring($color: $c-sienna) {
+  &:focus-visible {
+    outline: 3px solid $color;
+    outline-offset: 3px;
+  }
+}
+
+// Card-like surface
+@mixin surface($pad: 1.25rem) {
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: $radius;
+  padding: $pad;
+}
+
+// Respect the user's motion preferences
+@mixin motion-safe {
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}
